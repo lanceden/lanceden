@@ -86,7 +86,7 @@
 - **TypeScript**：NestJS、Next.js、Nuxt、Vue.js、React、Node.js、Prisma
 - **資料庫**：MS SQL、MySQL、PostgreSQL、Entity Framework、T-SQL / Stored Procedure
 - **App**：Swift、Kotlin、Flutter、WebView / H5 混合開發
-- **DevOps**：Azure DevOps CI/CD、GitHub Actions、Docker、Linux、Windows Server、GCP
+- **DevOps**：Azure DevOps CI/CD、GitHub Actions、Docker、Linux、Windows Server、VMware、GCP
 
 ## 講師經歷
 
