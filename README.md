@@ -37,7 +37,7 @@
 
 ### [EchoSub · 雙語字幕](https://github.com/lanceden/EchoSub)
 
-貼上 YouTube 連結或拖進本機影片，在自己電腦上產生可點擊、可搜尋的雙語字幕。語音辨識速度是影片長度的 **19 倍**。
+貼上 YouTube 播放清單或拖進多部本機影片，在自己電腦上批次產生可點擊、可搜尋的雙語字幕與 AI 章節筆記。語音辨識速度是影片長度的 **19 倍**。
 
 `Whisper` `地端 LLM` `FastAPI` `Electron`
 
@@ -91,7 +91,9 @@
 - **翻得通順**：先把零碎字幕合併成完整句子，翻譯時帶入前後句與自訂詞彙表，再用 OpenCC 轉成台灣慣用詞。
 - **模型隨時換**：預設地端翻譯模型 HY-MT1.5-1.8B（約 4 GB VRAM、每句 1.2 秒），也能熱切換 OpenAI、Claude、Gemini 或 Ollama。
 - **中斷接著翻**：逐句串流並存進 SQLite，取消或重啟後從中斷的那句繼續，不重跑辨識。
-- **三種用法**：Electron 桌面版、Next.js 網頁版、Chrome / Edge 擴充套件。
+- **批次佇列與互動優先**：支援 YouTube 播放清單與多部本機影片背景排程翻譯，同時保證單片即時播放優先不卡頓。
+- **AI 章節筆記與匯出**：依時間軸自動整理章節大綱與重點（長片採分段摘要），可匯出 Markdown 筆記或保留「中上英下」排版的雙語 `.ass` 字幕。
+- **三種用法（pnpm Monorepo）**：Electron 桌面版與 Next.js 網頁版共用 `@echosub/shared` 元件，另有 Chrome / Edge 擴充套件。
 
 #### Seamless Wallet
 
@@ -194,3 +196,4 @@
 <sub>先想清楚出錯的時候怎麼辦，再寫功能。</sub>
 
 </div>
+
