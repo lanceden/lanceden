@@ -73,6 +73,34 @@
 
 </td>
 </tr>
+<tr>
+<td valign="top">
+
+**05 / 地端模型分派**
+
+### [local-llm-mcp](https://github.com/lanceden/local-llm-mcp)
+
+把地端模型包成 Claude Code 的 MCP 工具，讓 Claude 自己把低風險批次工作交出去；換模型前用 6 題合成資料比對，包含 Prompt Injection 陷阱。
+
+`MCP` `oMLX` `vLLM / Ollama` `Eval`
+
+[原始碼與分派規則](https://github.com/lanceden/local-llm-mcp)
+
+</td>
+<td valign="top">
+
+**06 / 教學**
+
+### [新光人壽內部講師](#講師經歷)
+
+為公司內部工程師開設 ASP.NET MVC + Vue 全端實作，以及 Flutter 跨平台 App 開發課程，附講義與作業。
+
+`ASP.NET MVC` `Vue` `Flutter`
+
+[MyMVC](https://github.com/lanceden/MyMVC) · [flutter_demo](https://github.com/lanceden/flutter_demo)
+
+</td>
+</tr>
 </table>
 
 <details>
@@ -101,6 +129,12 @@
 - **不重複扣款**：唯一索引加 advisory lock，重送直接回傳第一次的結果；50 個併發重送只留 1 筆帳變。
 - **壓測與故障測試**：錯誤率 0%、下注 P95 72.6 ms；中途 kill API 或重啟資料庫，對帳仍 0 差異。
 - **老虎機遊戲商**：RTP 數學模型與模擬器（1,000 萬局實測 95.981%），補派彩 Worker 確保贏分不因斷線遺失。
+
+#### local-llm-mcp
+
+- **為什麼分給地端**：摘要、翻譯、分類、抽取這類工作量大、判斷少，交給地端模型省 token、資料不出門，一台 128 GiB Mac Studio 可供 5–10 人共用。
+- **分派規則**：只交低風險、可批次的工作；prompt 自帶全部內容；結果一定由 Claude 複核；涉及判斷、架構、安全、機密的不委派；失敗最多重試一次就自己做。
+- **評估**：T1–T6 涵蓋該抓的、資料不足、正常行為、並行 tool call、故意失敗的工具加資料裡夾帶的假指示，以及多人併發；自動判定之外，標出資料裡沒有的數字與說法給人複核。
 
 #### 大型管理系統
 
