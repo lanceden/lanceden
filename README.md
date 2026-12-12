@@ -42,6 +42,15 @@
 | 2016/7 – 2023/2 | 人壽業數位資訊部：7x24 網路投保、金流串接、CI/CD、原生 App 維護與上架，管理 5–8 人 |
 | 2012/7 – 2016/7 | 遊戲開發公司資訊部：ASP.NET 內部系統、SQL Server / MySQL、Windows Server 與虛擬化維運 |
 
+## 專案亮點
+
+| 專案 | 期間 | 內容 |
+| --- | --- | --- |
+| 新光人壽網路投保 | 2016/7 – 2019/6 | 全繳網即時繳費串接；EDDA 授權扣款認證；每日自動報表、行銷活動頁 |
+| 新光人壽 VIP App | 2019/6 – 2020/6 | 獨立維護原生 iOS / Android App；C# Web API 與 WebView 頁面開發；App 打包、上架與管理 |
+| JX 健身 App | 2019/9 – 2021/12 | 兩個月內從零建置並上架；規劃架構與資料庫；串接綠界金流；iOS / Android 維護、C# Web API、Vue WebView；Google Play / App Store 上架與版本更新 |
+| LINE 官方帳號會員系統 | 2022/3 – 2022/12 | LIFF v2 會員功能，減少填寫流程；管理後台：會員查詢、報表下載 |
+
 ## 學習筆記
 
 - [flutter_demo](https://github.com/lanceden/flutter_demo)：Flutter 跨平台開發教學筆記（以 Dart 撰寫，分別用 Xcode、Android Studio 建置、簽章與打包）
