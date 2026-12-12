@@ -103,6 +103,8 @@
 
 ## 講師經歷
 
+新光人壽內部講師，為公司內部工程師開設全端與 App 開發課程。
+
 | 課程 | 年份 | 內容 |
 | --- | --- | --- |
 | [ASP.NET MVC + Vue 全端實作](https://github.com/lanceden/MyMVC) | 2017 | 從空白專案一步步建出 MVC：路由、自訂 ViewEngine 與 ControllerFactory、HtmlHelper 擴充方法、委派（Action / Predicate / Func）、ADO.NET CRUD 與 Repository 分層；前端用 Vue + Vue Router + axios 做 SPA。每堂課附講義與回家作業 |
