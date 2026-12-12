@@ -44,6 +44,21 @@
 - **三種用法**：Electron 桌面版（點兩下就能用，背景自動管理 Python 後端，本機大檔不用上傳）、Next.js 網頁版（同步高亮、點句跳轉、中英搜尋、匯出 SRT）、Chrome / Edge 擴充套件（字幕直接疊在 YouTube、Bilibili 等網站上）。
 - **技術**：Python / FastAPI、faster-whisper、Hugging Face Transformers、SQLite、Electron、Next.js 16、Manifest V3、FFmpeg、pytest + GitHub Actions CI
 
+## Seamless Wallet · 單一錢包與老虎機
+
+[GitHub](https://github.com/lanceden/seamless-wallet-demo) / [Cocos 前端](https://github.com/lanceden/slot-cocos-client)
+
+模擬遊戲平台的單一錢包服務：遊戲商在玩家下注、派彩、取消時，用 HMAC 簽章呼叫錢包 API，錢包負責扣款、入帳、帳變紀錄與每日對帳。重點是**不超扣、不重複扣款、能處理重送、逾時和亂序，帳要對得起來**。這延續了我在人壽業做金流時「錢不能錯」的習慣。
+
+- **不超扣**：判斷餘額和扣款寫在同一條 SQL（條件式 UPDATE），由資料庫保證原子性，`CHECK (balance >= 0)` 當最後防線。1,000 個連線同時搶同一個錢包，剛好 100 筆成功、900 筆餘額不足，餘額剛好歸零。
+- **不重複扣款**：交易編號加唯一索引，再加 advisory lock；重送時直接回傳第一次的結果，連「餘額不足」這種失敗結果也一樣。50 個連線同時送同一筆交易，只留下 1 筆帳變，50 個回應完全相同。
+- **亂序**：取消比下注先到，就先留下一筆「已取消」紀錄，之後到的下注會被拒絕；規格沒寫到的「下注和取消同時到」競態也找出來修掉，用 25 輪併發測試和 mutation testing 驗證。
+- **金額精度**：金額一律用整數「分」存，全系統沒有浮點數。
+- **帳務不變式**：每個玩家的餘額必須等於所有成功帳變的加總；每個整合測試結束、對帳時都會檢查，也可以隨時查詢。
+- **壓測與故障測試**：k6 測得約 **2,959 TPS**，下注 P95 72.6 ms，錯誤率 0%。跑到一半直接 kill API 或重啟 PostgreSQL，遊戲商重送後對帳仍然 0 差異，沒有重複扣款，也沒有遺失帳務。
+- **老虎機遊戲商**：5×3、10 線老虎機的數學模型與 RTP 模擬器（設定 RTP 95.995%，1,000 萬局模擬 95.981%）；結果完全由伺服器決定，補派彩 Worker 確保玩家贏的錢不會因為網路問題消失。錢包停機 40 秒的故障測試中，0 局卡住、餘額零誤差；前端用 Cocos Creator 3.8，支援斷線後重播上一局。
+- **技術**：.NET 10 Minimal API、Dapper、PostgreSQL 16、Docker Compose、xUnit + Testcontainers、k6、Cocos Creator
+
 ## 核心能力
 
 | 領域 | 內容 |
@@ -86,9 +101,12 @@
 | JX 健身 App | 2019/9 – 2021/12 | 兩個月內從零建置並上架；規劃架構與資料庫；串接綠界金流；iOS / Android 維護、C# Web API、Vue WebView；Google Play / App Store 上架與版本更新 |
 | LINE 官方帳號會員系統 | 2022/3 – 2022/12 | LIFF v2 會員功能，減少填寫流程；管理後台：會員查詢、報表下載 |
 
-## 學習筆記
+## 講師經歷
 
-- [flutter_demo](https://github.com/lanceden/flutter_demo)：Flutter 跨平台開發教學筆記（以 Dart 撰寫，分別用 Xcode、Android Studio 建置、簽章與打包）
+| 課程 | 年份 | 內容 |
+| --- | --- | --- |
+| [ASP.NET MVC + Vue 全端實作](https://github.com/lanceden/MyMVC) | 2017 | 從空白專案一步步建出 MVC：路由、自訂 ViewEngine 與 ControllerFactory、HtmlHelper 擴充方法、委派（Action / Predicate / Func）、ADO.NET CRUD 與 Repository 分層；前端用 Vue + Vue Router + axios 做 SPA。每堂課附講義與回家作業 |
+| [Flutter 跨平台 App 開發](https://github.com/lanceden/flutter_demo) | 2021 | Flutter 安裝與常見錯誤排除、有狀態與無狀態 Widget、頁面佈局、Dio 串接 API、JSON 轉 Dart 模型，以及用 Xcode、Android Studio 建置、簽章與打包；同場搭配 [Vue 課程範例](https://github.com/lanceden/vuecli-demo) |
 
 ## 學歷
 
